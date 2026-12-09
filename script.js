@@ -4,8 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeLabel = document.getElementById("theme-label");
   const menuToggle = document.getElementById("menu-toggle");
   const mainNav = document.querySelector(".main-nav");
-  const contactForm = document.getElementById("contact-form");
-  const formStatus = document.getElementById("form-status");
+
 
   // 1. Light / Dark Mode Toggle with LocalStorage Persistence
   const savedTheme = localStorage.getItem("portfolio-theme");
@@ -103,27 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
-  // 6. Static-Site Friendly Contact Form (Opens pre-filled mailto draft)
-  if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("sender-name").value.trim();
-      const email = document.getElementById("sender-email").value.trim();
-      const message = document.getElementById("sender-message").value.trim();
-
-      if (!name || !email || !message) {
-        formStatus.textContent = "Please fill out all fields before sending.";
-        return;
-      }
-
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-      formStatus.textContent = "Opening your email client with your drafted message...";
-      window.location.href = `mailto:jiancastillon17@gmail.com?subject=${subject}&body=${body}`;
-    });
-  }
-
-  // 7. Auto-update Footer Year
+  // 6. Auto-update Footer Year
   const yearEl = document.getElementById("current-year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
