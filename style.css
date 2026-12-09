@@ -735,18 +735,25 @@ a {
 }
 
 .project-thumb {
-  height: 180px;
-  border-bottom: 1px dashed var(--border-subtle);
+  height: 220px;
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
 }
 
 .project-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-slot:hover .project-thumb img {
+  transform: scale(1.05);
 }
 
 .project-body {
@@ -951,44 +958,44 @@ a {
    TOOLKIT & WORKFLOW SECTION
    ========================================================= */
 .toolkit-categories {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
 @media (min-width: 860px) {
   .toolkit-categories {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1200px) {
-  .toolkit-categories {
-    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
   }
 }
 
 .toolkit-category {
   display: flex;
   flex-direction: column;
-  overflow: visible;
+  height: 100%;
+  padding: 32px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background-color: var(--bg-surface);
 }
 
 .category-header {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 20px;
-  padding-bottom: 16px;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .category-icon {
-  font-size: 1.75rem;
-  line-height: 1;
-  flex-shrink: 0;
-  margin-top: 2px;
+  font-size: 2rem;
+  padding: 12px;
+  background: var(--bg-primary);
+  border-radius: 12px;
 }
 
 .category-meta h3 {
@@ -1006,92 +1013,67 @@ a {
 .tool-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .tool-item {
-  display: flex;
-  gap: 14px;
-  padding: 14px;
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  transition: border-color 200ms ease, transform 180ms ease, box-shadow 200ms ease;
+  display: grid;
+  grid-template-columns: 48px 1fr 56px;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0;
+  transition: transform 200ms ease;
 }
 
 .tool-item:hover {
-  border-color: var(--accent-primary);
-  transform: translateX(4px);
-  box-shadow: 0 6px 20px -8px var(--accent-primary);
+  transform: translateX(8px);
 }
 
 .tool-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 10px;
   color: white;
-  transition: transform 200ms ease, filter 200ms ease;
-}
-
-.tool-item:hover .tool-icon {
-  transform: scale(1.1);
-  filter: brightness(1.15);
-}
-
-.tool-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.tool-info {
-  flex: 1;
-  min-width: 0;
 }
 
 .tool-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+  display: block;
+  margin-bottom: 0;
 }
 
 .tool-header h4 {
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tool-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tool-proficiency {
-  position: relative;
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
 }
 
 .tool-proficiency::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3px solid var(--border-subtle);
+  border-width: 4px;
 }
 
 .tool-proficiency::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3px solid var(--accent-primary);
-  border-right-color: transparent;
-  border-bottom-color: transparent;
-  transform: rotate(-45deg);
-  mask-image: conic-gradient(from -45deg, black var(--level, 0%), transparent 0%);
-  -webkit-mask-image: conic-gradient(from -45deg, black var(--level, 0%), transparent 0%);
+  border-width: 4px;
 }
+
 
 .tool-proficiency[data-level] {
   --level: calc(var(--level-value, 0) * 1%);
